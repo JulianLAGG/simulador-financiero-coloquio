@@ -178,17 +178,17 @@
     aoa.push(
       [],
       ['INDICADORES CLAVE DE DECISIÓN', 'Valor'],
-      ['Cuota Fija Sistema Francés', currencyCell(frances.cuotaFija)],
-      ['Amortización Fija Sistema Alemán (t)', currencyCell(aleman.amortizacionFija)],
-      ['Primera Cuota Sistema Alemán', currencyCell(aleman.cuotaInicial)],
-      ['Última Cuota Sistema Alemán', currencyCell(aleman.cuotaFinal)],
-      ['Ahorro Sistema Alemán vs. Francés', currencyCell(c.ahorroAlemanVsFrances)],
-      ['Ahorro % en Intereses (Alemán vs. Francés)', percentCell(c.ahorroAlemanVsFrancesPct)],
+      ['Cuota Fija Sistema Alemán', currencyCell(frances.cuotaFija)],
+      ['Amortización Fija Sistema Francés (t)', currencyCell(aleman.amortizacionFija)],
+      ['Primera Cuota Sistema Francés', currencyCell(aleman.cuotaInicial)],
+      ['Última Cuota Sistema Francés', currencyCell(aleman.cuotaFinal)],
+      ['Ahorro Sistema Francés vs. Alemán', currencyCell(c.ahorroAlemanVsFrances)],
+      ['Ahorro % en Intereses (Francés vs. Alemán)', percentCell(c.ahorroAlemanVsFrancesPct)],
       ['Brecha Interés Compuesto vs. Simple', currencyCell(c.brechaCompuestoVsSimple)],
-      ['Ahorro Sistema Alemán vs. Compuesto', currencyCell(c.ahorroAlemanVsCompuesto)],
-      ['Esfuerzo Inicial Extra Cuota 1 (Alemán - Francés)', currencyCell(c.diferenciaPrimeraCuota)],
+      ['Ahorro Sistema Francés vs. Compuesto', currencyCell(c.ahorroAlemanVsCompuesto)],
+      ['Esfuerzo Inicial Extra Cuota 1 (Francés - Alemán)', currencyCell(c.diferenciaPrimeraCuota)],
       [
-        'Mes desde el cual Alemán tiene cuota menor a Francés',
+        'Mes desde el cual Francés tiene cuota menor a Alemán',
         c.mesCruceCuotas ? intCell(c.mesCruceCuotas) : 'N/A',
       ]
     );
@@ -217,13 +217,13 @@
     xlsx.utils.book_append_sheet(wb, buildRegimenesSheet(xlsx, sim), 'Simple vs Compuesto');
     xlsx.utils.book_append_sheet(
       wb,
-      buildMarchaSheet(xlsx, 'Módulo C.1 · Cuadro de Marcha — Sistema Francés (Cuota Constante)', sim.frances),
-      'Sistema Frances'
+      buildMarchaSheet(xlsx, 'Módulo C.1 · Cuadro de Marcha — Sistema Alemán (Cuota Constante)', sim.frances),
+      'Sistema Aleman'
     );
     xlsx.utils.book_append_sheet(
       wb,
-      buildMarchaSheet(xlsx, 'Módulo C.2 · Cuadro de Marcha — Sistema Alemán (Amortización Constante)', sim.aleman),
-      'Sistema Aleman'
+      buildMarchaSheet(xlsx, 'Módulo C.2 · Cuadro de Marcha — Sistema Francés (Amortización Constante)', sim.aleman),
+      'Sistema Frances'
     );
 
     return wb;

@@ -7,7 +7,8 @@
 <html lang="es-AR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7f4ef" />
   <title>Simulador Financiero · Coloquio Matemática Financiera – IES Santa María</title>
   <style>
 /* Embebido desde css/styles.css */
@@ -83,6 +84,7 @@
 html {
   scroll-behavior: smooth;
   color-scheme: light;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -93,6 +95,7 @@ body {
   font-family: var(--font-sans);
   font-size: 15px;
   line-height: 1.55;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -796,6 +799,8 @@ input[type='range']::-moz-range-thumb {
 .dot-rose { background: var(--rust); }
 .dot-sky { background: var(--slate-blue); }
 .dot-emerald { background: var(--sage); }
+.dot-chart-simple { background: #2563eb; }
+.dot-chart-compuesto { background: #dc2626; }
 
 .charts-grid-2 {
   display: grid;
@@ -870,6 +875,7 @@ input[type='range']::-moz-range-thumb {
 .table-scroll {
   width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-subtle);
   background: #fbf9f6;
@@ -1137,30 +1143,336 @@ input[type='range']::-moz-range-thumb {
 }
 
 @media (max-width: 720px) {
+  .container {
+    padding: 0 14px;
+  }
+
+  /* Header compacto para móvil */
+  .top-header {
+    padding: 12px 0;
+  }
+
+  .header-inner {
+    gap: 10px;
+  }
+
+  .brand {
+    gap: 10px;
+  }
+
+  .brand-kicker {
+    font-size: 10px;
+  }
+
+  .brand-title {
+    font-size: 18px;
+    line-height: 1.25;
+  }
+
+  .status-pill {
+    font-size: 11.5px;
+    padding: 4px 10px;
+  }
+
+  /* Panel de control cómodo para touch */
   .control-dock {
     position: static;
+    padding: 10px 0 12px;
+  }
+
+  .control-top-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .control-desc {
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+
+  .control-presets {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+  }
+
+  .control-presets .btn {
+    width: 100%;
+    min-height: 42px;
+    padding: 8px 10px;
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+
+  .controls-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .param-box {
+    padding: 11px 12px;
+  }
+
+  .param-header {
+    flex-wrap: wrap;
+    row-gap: 2px;
+  }
+
+  /* Evita zoom automático en iOS al enfocar inputs */
+  .input-with-unit input[type='number'] {
+    font-size: 16px;
+    padding: 8px 6px;
+  }
+
+  /* Sliders más fáciles de arrastrar con el dedo */
+  input[type='range'] {
+    height: 8px;
+    margin: 4px 0;
+  }
+
+  input[type='range']::-webkit-slider-thumb {
+    width: 24px;
+    height: 24px;
+  }
+
+  input[type='range']::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+  }
+
+  /* Barra de pestañas fija (sticky) y compacta en 3 columnas */
+  .tabs-bar {
+    position: sticky;
+    top: 0;
+    z-index: 45;
+    margin-top: 0;
+    padding: 8px 0;
+    background: rgba(235, 229, 220, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-subtle);
   }
 
   .tabs-pill-group {
-    grid-template-columns: 1fr;
-    border-radius: var(--radius-md);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    padding: 4px;
+    border-radius: 16px;
   }
 
-  .controls-grid,
+  .tab-btn {
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 5px;
+    min-height: 54px;
+    border-radius: 12px;
+    font-size: 11.5px;
+    line-height: 1.2;
+  }
+
+  .tab-step {
+    width: 20px;
+    height: 20px;
+    font-size: 11px;
+  }
+
+  /* Contenido principal y encabezados */
+  .main-content {
+    padding-top: 16px;
+    padding-bottom: calc(36px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .tab-panel {
+    gap: 14px;
+  }
+
+  .section-heading h2 {
+    font-size: 19px;
+    line-height: 1.25;
+  }
+
+  .section-heading p {
+    font-size: 13px;
+  }
+
+  /* KPIs y Paneles */
+  .kpi-grid,
   .kpi-grid-2,
   .kpi-grid-3,
   .kpi-grid-4,
   .rec-cards-grid,
   .modal-body {
     grid-template-columns: 1fr;
+    gap: 12px;
   }
 
-  .kpi-footer-3 {
-    grid-template-columns: 1fr;
+  .kpi-card {
+    padding: 15px 16px;
+    border-radius: var(--radius-md);
+    gap: 10px;
   }
 
   .kpi-value {
-    font-size: 22px;
+    font-size: 21px;
+    word-break: break-word;
+  }
+
+  .kpi-footer-3 {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+  }
+
+  .kpi-footer-3 > div {
+    flex: 1 1 125px;
+    min-width: 0;
+  }
+
+  .insight-banner {
+    padding: 12px 14px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .panel-card {
+    padding: 15px 13px;
+    border-radius: var(--radius-md);
+  }
+
+  .panel-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .panel-header h3 {
+    font-size: 16.5px;
+    line-height: 1.25;
+  }
+
+  .panel-sub {
+    font-size: 12.5px;
+  }
+
+  .legend-pills {
+    gap: 10px;
+    font-size: 12px;
+  }
+
+  /* Controles segmentados a todo lo ancho */
+  .segmented-control {
+    display: flex;
+    width: 100%;
+    padding: 3px;
+  }
+
+  .seg-btn {
+    flex: 1;
+    padding: 8px 6px;
+    min-height: 38px;
+    font-size: 12px;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  /* Gráficos con altura óptima para pantalla de celular */
+  .chart-wrap {
+    height: 250px;
+  }
+
+  .chart-tall {
+    height: 270px;
+  }
+
+  /* Tablas táctiles con primera columna fija */
+  .table-scroll {
+    border-radius: var(--radius-sm);
+    position: relative;
+  }
+
+  .fin-table {
+    font-size: 12.5px;
+  }
+
+  .fin-table thead th {
+    font-size: 10.5px;
+    padding: 10px 10px;
+  }
+
+  .fin-table td,
+  .fin-table tfoot td {
+    padding: 9px 10px;
+  }
+
+  .fin-table th:first-child,
+  .fin-table td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    box-shadow: 2px 0 6px -4px rgba(45, 37, 30, 0.18);
+  }
+
+  .fin-table thead th:first-child {
+    z-index: 3;
+    background: #ede6dc;
+  }
+
+  .fin-table tbody tr td:first-child {
+    background: #fbf9f6;
+  }
+
+  .fin-table tbody tr:nth-child(even) td:first-child {
+    background: #f5f1ea;
+  }
+
+  .fin-table tfoot td:first-child {
+    background: #eae2d6;
+  }
+
+  /* Recomendación y pie de página */
+  .rec-lead {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .rec-item {
+    padding: 14px;
+  }
+
+  .rec-item h4 {
+    font-size: 15px;
+  }
+
+  .rec-item p {
+    font-size: 13px;
+  }
+
+  .site-footer {
+    padding: 16px 0 calc(20px + env(safe-area-inset-bottom, 0px));
+    text-align: center;
+  }
+
+  .footer-inner {
+    justify-content: center;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 390px) {
+  .control-presets {
+    grid-template-columns: 1fr;
+  }
+
+  .tab-btn {
+    font-size: 10.8px;
+    padding: 7px 3px;
+  }
+
+  .kpi-value {
+    font-size: 19.5px;
   }
 }
 
@@ -1334,7 +1646,7 @@ input[type='range']::-moz-range-thumb {
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="amortizacion">
           <span class="tab-step">2</span>
           <span>Amortización</span>
-          <span class="tab-sub">Francés vs. Alemán</span>
+          <span class="tab-sub">Alemán vs. Francés</span>
         </button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="comparativa">
           <span class="tab-step">3</span>
@@ -1432,8 +1744,8 @@ input[type='range']::-moz-range-thumb {
             <p class="panel-sub">Crecimiento lineal (tasa sobre capital original) frente a crecimiento exponencial (interés sobre interés).</p>
           </div>
           <div class="legend-pills">
-            <span class="legend-pill"><i class="dot dot-amber"></i> Interés Simple (recta)</span>
-            <span class="legend-pill"><i class="dot dot-rose"></i> Interés Compuesto (curva)</span>
+            <span class="legend-pill"><i class="dot dot-chart-simple"></i> Interés Simple (recta)</span>
+            <span class="legend-pill"><i class="dot dot-chart-compuesto"></i> Interés Compuesto (curva)</span>
           </div>
         </div>
         <div class="chart-wrap chart-tall">
@@ -1495,17 +1807,17 @@ input[type='range']::-moz-range-thumb {
         <div>
           <h2>Módulo C · Sistemas de Amortización de Préstamos</h2>
           <p>
-            Cuotas periódicas con devolución gradual del capital: <strong>Sistema Francés (cuota fija)</strong>
-            vs. <strong>Sistema Alemán (amortización real constante)</strong>.
+            Cuotas periódicas con devolución gradual del capital: <strong>Sistema Alemán (cuota fija)</strong>
+            vs. <strong>Sistema Francés (amortización real constante)</strong>.
           </p>
         </div>
       </div>
 
-      <!-- KPIs Francés vs Alemán -->
+      <!-- KPIs Alemán vs Francés -->
       <div class="kpi-grid kpi-grid-2">
         <article class="kpi-card accent-sky">
           <div class="kpi-header">
-            <span class="kpi-badge badge-sky">Sistema Francés · Cuota Constante</span>
+            <span class="kpi-badge badge-sky">Sistema Alemán · Cuota Constante</span>
           </div>
           <div class="kpi-main">
             <span class="kpi-label">Cuota Mensual Fija</span>
@@ -1529,7 +1841,7 @@ input[type='range']::-moz-range-thumb {
 
         <article class="kpi-card accent-emerald">
           <div class="kpi-header">
-            <span class="kpi-badge badge-emerald">Sistema Alemán · Amortización Constante</span>
+            <span class="kpi-badge badge-emerald">Sistema Francés · Amortización Constante</span>
           </div>
           <div class="kpi-main">
             <span class="kpi-label">Amortización Real Fija (t)</span>
@@ -1561,7 +1873,7 @@ input[type='range']::-moz-range-thumb {
           <div class="panel-header">
             <div>
               <h3>Evolución de la Cuota Mensual</h3>
-              <p class="panel-sub">Cuota constante (Francés) vs. cuota decreciente (Alemán).</p>
+              <p class="panel-sub">Cuota constante (Alemán) vs. cuota decreciente (Francés).</p>
             </div>
           </div>
           <div class="chart-wrap">
@@ -1576,8 +1888,8 @@ input[type='range']::-moz-range-thumb {
               <p class="panel-sub">Proporción de Amortización Real e Interés en cada período.</p>
             </div>
             <div class="segmented-control" role="group" aria-label="Seleccionar sistema para composición">
-              <button type="button" class="seg-btn is-active" data-comp-system="frances">Francés</button>
-              <button type="button" class="seg-btn" data-comp-system="aleman">Alemán</button>
+              <button type="button" class="seg-btn is-active" data-comp-system="frances">Alemán</button>
+              <button type="button" class="seg-btn" data-comp-system="aleman">Francés</button>
             </div>
           </div>
           <div class="chart-wrap">
@@ -1594,8 +1906,8 @@ input[type='range']::-moz-range-thumb {
             <p class="panel-sub">Evolución exacta del saldo de deuda, cuota, interés y amortización real período a período.</p>
           </div>
           <div class="segmented-control" role="group" aria-label="Selector de cuadro de marcha">
-            <button type="button" class="seg-btn is-active" data-marcha-view="frances">Sistema Francés</button>
-            <button type="button" class="seg-btn" data-marcha-view="aleman">Sistema Alemán</button>
+            <button type="button" class="seg-btn is-active" data-marcha-view="frances">Sistema Alemán</button>
+            <button type="button" class="seg-btn" data-marcha-view="aleman">Sistema Francés</button>
             <button type="button" class="seg-btn" data-marcha-view="ambos">Ver Ambos</button>
           </div>
         </div>
@@ -1603,7 +1915,7 @@ input[type='range']::-moz-range-thumb {
         <div id="wrapMarchaFrances" class="marcha-block">
           <div class="marcha-title">
             <span class="dot dot-sky"></span>
-            <h4>Cuadro de Marcha · Sistema Francés (Cuota Constante)</h4>
+            <h4>Cuadro de Marcha · Sistema Alemán (Cuota Constante)</h4>
           </div>
           <div class="table-scroll">
             <table class="fin-table">
@@ -1626,7 +1938,7 @@ input[type='range']::-moz-range-thumb {
         <div id="wrapMarchaAleman" class="marcha-block is-hidden">
           <div class="marcha-title">
             <span class="dot dot-emerald"></span>
-            <h4>Cuadro de Marcha · Sistema Alemán (Amortización Real Constante)</h4>
+            <h4>Cuadro de Marcha · Sistema Francés (Amortización Real Constante)</h4>
           </div>
           <div class="table-scroll">
             <table class="fin-table">
@@ -1664,7 +1976,7 @@ input[type='range']::-moz-range-thumb {
       <!-- KPIs de Decisión -->
       <div class="kpi-grid kpi-grid-4">
         <article class="kpi-card accent-emerald">
-          <span class="kpi-label">Ahorro Alemán vs. Francés</span>
+          <span class="kpi-label">Ahorro Francés vs. Alemán</span>
           <strong id="kpiAhorroAlemanFrances" class="kpi-value mono">$46.565,18</strong>
           <span id="kpiAhorroAlemanFrancesPct" class="kpi-footnote mono">6,69% menos en intereses</span>
         </article>
@@ -1676,15 +1988,15 @@ input[type='range']::-moz-range-thumb {
         </article>
 
         <article class="kpi-card accent-sky">
-          <span class="kpi-label">Ahorro Alemán vs. Compuesto</span>
+          <span class="kpi-label">Ahorro Francés vs. Compuesto</span>
           <strong id="kpiAhorroAlemanCompuesto" class="kpi-value mono">$852.580,55</strong>
           <span class="kpi-footnote">Mayor economía total</span>
         </article>
 
         <article class="kpi-card accent-amber">
-          <span class="kpi-label">Esfuerzo Inicial Extra (Alemán)</span>
+          <span class="kpi-label">Esfuerzo Inicial Extra (Francés)</span>
           <strong id="kpiDiferenciaCuota1" class="kpi-value mono">+$41.952,90</strong>
-          <span id="kpiMesCruce" class="kpi-footnote">Alemán menor desde mes 7</span>
+          <span id="kpiMesCruce" class="kpi-footnote">Francés menor desde mes 7</span>
         </article>
       </div>
 
@@ -2200,7 +2512,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     const escenarios = [
       {
         id: 'aleman',
-        nombre: 'Sistema Alemán',
+        nombre: 'Sistema Francés',
         subtitulo: 'Amortización real constante',
         modalidad: 'Cuotas mensuales decrecientes',
         totalIntereses: aleman.totales.totalIntereses,
@@ -2212,7 +2524,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
       },
       {
         id: 'frances',
-        nombre: 'Sistema Francés',
+        nombre: 'Sistema Alemán',
         subtitulo: 'Cuota periódica constante',
         modalidad: 'Cuotas mensuales fijas',
         totalIntereses: frances.totales.totalIntereses,
@@ -2301,28 +2613,59 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
   const { formatCurrency, formatCompactCurrency } = root.FinancialMath;
 
   const COLORS = {
-    amber: '#b67a24',
-    amberBg: 'rgba(182, 122, 36, 0.14)',
-    rose: '#b54f43',
-    roseBg: 'rgba(181, 79, 67, 0.14)',
-    sky: '#496d85',
-    skyBg: 'rgba(73, 109, 133, 0.14)',
-    emerald: '#5a734f',
-    emeraldBg: 'rgba(90, 115, 79, 0.16)',
-    grid: 'rgba(110, 95, 78, 0.14)',
-    text: '#4c4136',
-    muted: '#7a6d5f',
+    // Gráfico 1: Interés Simple vs. Compuesto (Azul eléctrico vs. Rojo carmesí)
+    simple: '#2563eb',
+    simpleBg: 'rgba(37, 99, 235, 0.14)',
+    compuesto: '#dc2626',
+    compuestoBg: 'rgba(220, 38, 38, 0.16)',
+
+    // Gráfico 2: Cuotas Mensuales (Púrpura intenso vs. Naranja vibrante)
+    cuotaFija: '#7c3aed',
+    cuotaFijaBg: 'rgba(124, 58, 237, 0.14)',
+    cuotaDecreciente: '#ea580c',
+    cuotaDecrecienteBg: 'rgba(234, 88, 12, 0.14)',
+
+    // Gráfico 3: Composición de la Cuota (Azul cian vivo vs. Naranja intenso)
+    amortizacion: 'rgba(2, 132, 199, 0.92)',
+    amortizacionBorder: '#0369a1',
+    interes: 'rgba(249, 115, 22, 0.92)',
+    interesBorder: '#c2410c',
+
+    // Gráfico 4: Comparativa Global (4 colores primarios de máximo contraste)
+    barOptimo: 'rgba(22, 163, 74, 0.90)',
+    barOptimoBorder: '#15803d',
+    barCuotaFija: 'rgba(245, 158, 11, 0.92)',
+    barCuotaFijaBorder: '#b45309',
+    barSimple: 'rgba(37, 99, 235, 0.90)',
+    barSimpleBorder: '#1d4ed8',
+    barCompuesto: 'rgba(220, 38, 38, 0.90)',
+    barCompuestoBorder: '#b91c1c',
+
+    grid: 'rgba(110, 95, 78, 0.16)',
+    text: '#2d251e',
+    muted: '#6e6052',
     tooltipBg: 'rgba(45, 37, 30, 0.95)',
     tooltipBorder: 'rgba(181, 99, 69, 0.35)',
   };
 
-  function baseScales(xTitle) {
+  function isMobileViewport() {
+    return typeof window !== 'undefined' && window.innerWidth <= 640;
+  }
+
+  function baseScales(xTitle, options = {}) {
+    const mobile = isMobileViewport();
     return {
       x: {
         grid: { color: 'transparent' },
-        ticks: { color: COLORS.muted, font: { family: "'JetBrains Mono', monospace", size: 11 } },
+        ticks: {
+          color: COLORS.muted,
+          autoSkip: options.autoSkip !== undefined ? options.autoSkip : true,
+          maxTicksLimit: options.maxTicksLimit !== undefined ? options.maxTicksLimit : (mobile ? 6 : undefined),
+          maxRotation: 0,
+          font: { family: "'JetBrains Mono', monospace", size: mobile ? 10 : 11 },
+        },
         title: xTitle
-          ? { display: true, text: xTitle, color: COLORS.muted, font: { size: 12 } }
+          ? { display: true, text: xTitle, color: COLORS.muted, font: { size: mobile ? 10.5 : 12 } }
           : undefined,
       },
       y: {
@@ -2330,7 +2673,8 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
         grid: { color: COLORS.grid },
         ticks: {
           color: COLORS.muted,
-          font: { family: "'JetBrains Mono', monospace", size: 11 },
+          maxTicksLimit: mobile ? 5 : undefined,
+          font: { family: "'JetBrains Mono', monospace", size: mobile ? 10 : 11 },
           callback: (value) => formatCompactCurrency(value),
         },
       },
@@ -2338,16 +2682,17 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
   }
 
   function baseTooltip(extraFooter) {
+    const mobile = isMobileViewport();
     return {
       backgroundColor: COLORS.tooltipBg,
       borderColor: COLORS.tooltipBorder,
       borderWidth: 1,
       titleColor: '#f8fafc',
       bodyColor: '#e2e8f0',
-      padding: 12,
+      padding: mobile ? 9 : 12,
       cornerRadius: 10,
-      titleFont: { size: 13, weight: '600' },
-      bodyFont: { family: "'JetBrains Mono', monospace", size: 12 },
+      titleFont: { size: mobile ? 12 : 13, weight: '600' },
+      bodyFont: { family: "'JetBrains Mono', monospace", size: mobile ? 11 : 12 },
       callbacks: {
         label: (ctx) => ` ${ctx.dataset.label}: ${formatCurrency(ctx.parsed.y)}`,
         footer: extraFooter,
@@ -2372,7 +2717,8 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
       const ctx = document.getElementById('chartSimpleVsCompuesto');
       if (!ctx) return;
 
-      const labels = sim.simple.evolucion.map((row) => `Mes ${row.periodo}`);
+      const mobile = isMobileViewport();
+      const labels = sim.simple.evolucion.map((row) => (mobile ? `M${row.periodo}` : `Mes ${row.periodo}`));
       const dataSimple = sim.simple.evolucion.map((row) => row.monto);
       const dataCompuesto = sim.compuesto.evolucion.map((row) => row.monto);
 
@@ -2393,22 +2739,30 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
             {
               label: 'Interés Simple (lineal)',
               data: dataSimple,
-              borderColor: COLORS.amber,
-              backgroundColor: COLORS.amberBg,
-              borderWidth: 2.8,
-              pointRadius: 3.5,
-              pointHoverRadius: 6,
+              borderColor: COLORS.simple,
+              backgroundColor: COLORS.simpleBg,
+              pointBackgroundColor: COLORS.simple,
+              pointBorderColor: '#ffffff',
+              pointBorderWidth: 1.5,
+              pointStyle: 'circle',
+              borderWidth: 3.5,
+              pointRadius: 4.5,
+              pointHoverRadius: 7,
               tension: 0,
               fill: false,
             },
             {
               label: 'Interés Compuesto (exponencial)',
               data: dataCompuesto,
-              borderColor: COLORS.rose,
-              backgroundColor: COLORS.roseBg,
-              borderWidth: 2.8,
-              pointRadius: 3.5,
-              pointHoverRadius: 6,
+              borderColor: COLORS.compuesto,
+              backgroundColor: COLORS.compuestoBg,
+              pointBackgroundColor: COLORS.compuesto,
+              pointBorderColor: '#ffffff',
+              pointBorderWidth: 1.5,
+              pointStyle: 'rectRot',
+              borderWidth: 3.5,
+              pointRadius: 5,
+              pointHoverRadius: 7.5,
               tension: 0.22,
               fill: '-1',
             },
@@ -2459,23 +2813,31 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
           labels,
           datasets: [
             {
-              label: 'Sistema Francés (cuota fija)',
+              label: 'Sistema Alemán (cuota fija)',
               data: dataFrances,
-              borderColor: COLORS.sky,
-              backgroundColor: COLORS.skyBg,
-              borderWidth: 2.8,
-              pointRadius: 3,
-              pointHoverRadius: 6,
+              borderColor: COLORS.cuotaFija,
+              backgroundColor: COLORS.cuotaFijaBg,
+              pointBackgroundColor: COLORS.cuotaFija,
+              pointBorderColor: '#ffffff',
+              pointBorderWidth: 1.5,
+              pointStyle: 'circle',
+              borderWidth: 3.5,
+              pointRadius: 4.5,
+              pointHoverRadius: 7,
               tension: 0,
             },
             {
-              label: 'Sistema Alemán (cuota decreciente)',
+              label: 'Sistema Francés (cuota decreciente)',
               data: dataAleman,
-              borderColor: COLORS.emerald,
-              backgroundColor: COLORS.emeraldBg,
-              borderWidth: 2.8,
-              pointRadius: 3,
-              pointHoverRadius: 6,
+              borderColor: COLORS.cuotaDecreciente,
+              backgroundColor: COLORS.cuotaDecrecienteBg,
+              pointBackgroundColor: COLORS.cuotaDecreciente,
+              pointBorderColor: '#ffffff',
+              pointBorderWidth: 1.5,
+              pointStyle: 'triangle',
+              borderWidth: 3.5,
+              pointRadius: 5.5,
+              pointHoverRadius: 7.5,
               tension: 0,
             },
           ],
@@ -2487,12 +2849,12 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
           plugins: {
             legend: {
               position: 'top',
-              labels: { color: COLORS.text, usePointStyle: true, boxWidth: 8, padding: 14 },
+              labels: { color: COLORS.text, usePointStyle: true, boxWidth: 10, padding: 14, font: { weight: '600' } },
             },
             tooltip: baseTooltip((items) => {
               if (items.length >= 2) {
                 const diff = items[1].parsed.y - items[0].parsed.y;
-                const label = diff >= 0 ? 'Alemán paga +' : 'Alemán ahorra ';
+                const label = diff >= 0 ? 'Francés paga +' : 'Francés ahorra ';
                 return `${label}${formatCurrency(Math.abs(diff))} en esta cuota`;
               }
               return '';
@@ -2537,13 +2899,17 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
             {
               label: 'Amortización Real (Capital)',
               data: dataAmort,
-              backgroundColor: 'rgba(90, 115, 79, 0.85)',
+              backgroundColor: COLORS.amortizacion,
+              borderColor: COLORS.amortizacionBorder,
+              borderWidth: 1.5,
               borderRadius: 5,
             },
             {
               label: 'Interés del Período',
               data: dataInteres,
-              backgroundColor: 'rgba(181, 99, 69, 0.84)',
+              backgroundColor: COLORS.interes,
+              borderColor: COLORS.interesBorder,
+              borderWidth: 1.5,
               borderRadius: 5,
             },
           ],
@@ -2555,7 +2921,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
           plugins: {
             legend: {
               position: 'top',
-              labels: { color: COLORS.text, usePointStyle: true, boxWidth: 8, padding: 14 },
+              labels: { color: COLORS.text, usePointStyle: true, boxWidth: 10, padding: 14, font: { weight: '600' } },
             },
             tooltip: baseTooltip((items) => {
               const total = items.reduce((acc, it) => acc + it.parsed.y, 0);
@@ -2574,11 +2940,12 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
       const ctx = document.getElementById('chartComparativaGlobal');
       if (!ctx) return;
 
+      const mobile = isMobileViewport();
       const items = [
-        { label: 'Sistema Alemán', color: 'rgba(90, 115, 79, 0.86)', border: COLORS.emerald, intereses: sim.aleman.totales.totalIntereses, monto: sim.aleman.totales.totalCuotas },
-        { label: 'Sistema Francés', color: 'rgba(73, 109, 133, 0.86)', border: COLORS.sky, intereses: sim.frances.totales.totalIntereses, monto: sim.frances.totales.totalCuotas },
-        { label: 'Interés Simple', color: 'rgba(182, 122, 36, 0.84)', border: COLORS.amber, intereses: sim.simple.interesTotal, monto: sim.simple.montoFinal },
-        { label: 'Interés Compuesto', color: 'rgba(181, 79, 67, 0.86)', border: COLORS.rose, intereses: sim.compuesto.interesTotal, monto: sim.compuesto.montoFinal },
+        { label: mobile ? ['Sistema', 'Francés'] : 'Sistema Francés', color: COLORS.barOptimo, border: COLORS.barOptimoBorder, intereses: sim.aleman.totales.totalIntereses, monto: sim.aleman.totales.totalCuotas },
+        { label: mobile ? ['Sistema', 'Alemán'] : 'Sistema Alemán', color: COLORS.barCuotaFija, border: COLORS.barCuotaFijaBorder, intereses: sim.frances.totales.totalIntereses, monto: sim.frances.totales.totalCuotas },
+        { label: mobile ? ['Interés', 'Simple'] : 'Interés Simple', color: COLORS.barSimple, border: COLORS.barSimpleBorder, intereses: sim.simple.interesTotal, monto: sim.simple.montoFinal },
+        { label: mobile ? ['Interés', 'Compuesto'] : 'Interés Compuesto', color: COLORS.barCompuesto, border: COLORS.barCompuestoBorder, intereses: sim.compuesto.interesTotal, monto: sim.compuesto.montoFinal },
       ];
 
       const labels = items.map((x) => x.label);
@@ -2594,7 +2961,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
         return;
       }
 
-      const scales = baseScales(null);
+      const scales = baseScales(null, { autoSkip: false, maxTicksLimit: 4 });
       scales.y.beginAtZero = true;
 
       this.instances.comparativaGlobal = new Chart(ctx, {
@@ -2607,9 +2974,9 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
               data: values,
               backgroundColor: items.map((x) => x.color),
               borderColor: items.map((x) => x.border),
-              borderWidth: 1.5,
+              borderWidth: 2,
               borderRadius: 10,
-              maxBarThickness: 72,
+              maxBarThickness: mobile ? 48 : 72,
             },
           ],
         },
@@ -2622,6 +2989,18 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
           },
           scales,
         },
+      });
+    }
+
+    /**
+     * Destruye las instancias actuales para recrearlas con opciones acordes al viewport.
+     */
+    resetForViewport() {
+      Object.keys(this.instances).forEach((key) => {
+        if (this.instances[key]) {
+          this.instances[key].destroy();
+          this.instances[key] = null;
+        }
       });
     }
 
@@ -2823,17 +3202,17 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     aoa.push(
       [],
       ['INDICADORES CLAVE DE DECISIÓN', 'Valor'],
-      ['Cuota Fija Sistema Francés', currencyCell(frances.cuotaFija)],
-      ['Amortización Fija Sistema Alemán (t)', currencyCell(aleman.amortizacionFija)],
-      ['Primera Cuota Sistema Alemán', currencyCell(aleman.cuotaInicial)],
-      ['Última Cuota Sistema Alemán', currencyCell(aleman.cuotaFinal)],
-      ['Ahorro Sistema Alemán vs. Francés', currencyCell(c.ahorroAlemanVsFrances)],
-      ['Ahorro % en Intereses (Alemán vs. Francés)', percentCell(c.ahorroAlemanVsFrancesPct)],
+      ['Cuota Fija Sistema Alemán', currencyCell(frances.cuotaFija)],
+      ['Amortización Fija Sistema Francés (t)', currencyCell(aleman.amortizacionFija)],
+      ['Primera Cuota Sistema Francés', currencyCell(aleman.cuotaInicial)],
+      ['Última Cuota Sistema Francés', currencyCell(aleman.cuotaFinal)],
+      ['Ahorro Sistema Francés vs. Alemán', currencyCell(c.ahorroAlemanVsFrances)],
+      ['Ahorro % en Intereses (Francés vs. Alemán)', percentCell(c.ahorroAlemanVsFrancesPct)],
       ['Brecha Interés Compuesto vs. Simple', currencyCell(c.brechaCompuestoVsSimple)],
-      ['Ahorro Sistema Alemán vs. Compuesto', currencyCell(c.ahorroAlemanVsCompuesto)],
-      ['Esfuerzo Inicial Extra Cuota 1 (Alemán - Francés)', currencyCell(c.diferenciaPrimeraCuota)],
+      ['Ahorro Sistema Francés vs. Compuesto', currencyCell(c.ahorroAlemanVsCompuesto)],
+      ['Esfuerzo Inicial Extra Cuota 1 (Francés - Alemán)', currencyCell(c.diferenciaPrimeraCuota)],
       [
-        'Mes desde el cual Alemán tiene cuota menor a Francés',
+        'Mes desde el cual Francés tiene cuota menor a Alemán',
         c.mesCruceCuotas ? intCell(c.mesCruceCuotas) : 'N/A',
       ]
     );
@@ -2862,13 +3241,13 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     xlsx.utils.book_append_sheet(wb, buildRegimenesSheet(xlsx, sim), 'Simple vs Compuesto');
     xlsx.utils.book_append_sheet(
       wb,
-      buildMarchaSheet(xlsx, 'Módulo C.1 · Cuadro de Marcha — Sistema Francés (Cuota Constante)', sim.frances),
-      'Sistema Frances'
+      buildMarchaSheet(xlsx, 'Módulo C.1 · Cuadro de Marcha — Sistema Alemán (Cuota Constante)', sim.frances),
+      'Sistema Aleman'
     );
     xlsx.utils.book_append_sheet(
       wb,
-      buildMarchaSheet(xlsx, 'Módulo C.2 · Cuadro de Marcha — Sistema Alemán (Amortización Constante)', sim.aleman),
-      'Sistema Aleman'
+      buildMarchaSheet(xlsx, 'Módulo C.2 · Cuadro de Marcha — Sistema Francés (Amortización Constante)', sim.aleman),
+      'Sistema Frances'
     );
 
     return wb;
@@ -3141,7 +3520,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     const comp = sim.comparativa;
     if (comp.tasaCero) {
       dom.amortInsightBar.innerHTML = `
-        <span>Con <strong>tasa 0%</strong>, tanto el Sistema Francés como el Sistema Alemán producen cuotas idénticas de
+        <span>Con <strong>tasa 0%</strong>, tanto el Sistema Alemán como el Sistema Francés producen cuotas idénticas de
         <strong class="mono">${FM.formatCurrency(sim.frances.cuotaFija)}</strong> sin costo financiero.</span>
       `;
     } else if (sim.params.plazo === 1) {
@@ -3151,10 +3530,10 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
       `;
     } else {
       dom.amortInsightBar.innerHTML = `
-        <span>El <strong>Sistema Alemán</strong> ahorra <strong class="mono">${FM.formatCurrency(comp.ahorroAlemanVsFrances)}</strong>
-        en intereses frente al Francés (<span class="mono">${FM.formatPercent(comp.ahorroAlemanVsFrancesPct)}</span> menos).
+        <span>El <strong>Sistema Francés</strong> ahorra <strong class="mono">${FM.formatCurrency(comp.ahorroAlemanVsFrances)}</strong>
+        en intereses frente al Alemán (<span class="mono">${FM.formatPercent(comp.ahorroAlemanVsFrancesPct)}</span> menos).
         Su primera cuota exige <strong class="mono">+${FM.formatCurrency(comp.diferenciaPrimeraCuota)}</strong> adicionales, pero a partir del
-        <strong>mes ${comp.mesCruceCuotas}</strong> pasa a ser más baja que la cuota fija del Francés.</span>
+        <strong>mes ${comp.mesCruceCuotas}</strong> pasa a ser más baja que la cuota fija del Alemán.</span>
       `;
     }
 
@@ -3184,7 +3563,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     const diffC1 = comp.diferenciaPrimeraCuota;
     dom.kpiDiferenciaCuota1.textContent = diffC1 > 0 ? `+${FM.formatCurrency(diffC1)}` : FM.formatCurrency(diffC1);
     dom.kpiMesCruce.textContent = comp.mesCruceCuotas
-      ? `Alemán menor desde mes ${comp.mesCruceCuotas}`
+      ? `Francés menor desde mes ${comp.mesCruceCuotas}`
       : 'Cuotas equivalentes';
 
     dom.tbodyComparativaGlobal.innerHTML = comp.escenarios
@@ -3240,7 +3619,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     }
 
     const cruceTexto = c.mesCruceCuotas
-      ? `A partir del <strong>mes ${c.mesCruceCuotas}</strong>, la cuota del Sistema Alemán desciende por debajo de la cuota fija del Francés.`
+      ? `A partir del <strong>mes ${c.mesCruceCuotas}</strong>, la cuota del Sistema Francés desciende por debajo de la cuota fija del Alemán.`
       : `Para un plazo de 1 mes, ambos sistemas resultan equivalentes.`;
 
     dom.recommendationContent.innerHTML = `
@@ -3249,8 +3628,8 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
         <strong class="mono">${FM.formatPercent(params.tasaMensualPct)}</strong> (<span class="mono">TNA ${FM.formatPercent(params.tnaPct)}</span>)
         durante <strong class="mono">${params.plazo} meses</strong>, la diferencia entre la opción más cara y la más eficiente alcanza
         <strong class="mono" style="color:var(--emerald)">${FM.formatCurrency(c.ahorroAlemanVsCompuesto)}</strong>.
-        El <strong>Sistema Alemán</strong> permite ahorrar <strong class="mono" style="color:var(--emerald)">${FM.formatCurrency(c.ahorroAlemanVsFrances)}</strong>
-        frente al Sistema Francés, mientras que el <strong>Interés Compuesto</strong> resulta
+        El <strong>Sistema Francés</strong> permite ahorrar <strong class="mono" style="color:var(--emerald)">${FM.formatCurrency(c.ahorroAlemanVsFrances)}</strong>
+        frente al Sistema Alemán, mientras que el <strong>Interés Compuesto</strong> resulta
         <strong class="mono" style="color:var(--rose)">${FM.formatCurrency(c.brechaCompuestoVsSimple)}</strong> más costoso que el Interés Simple por el efecto exponencial de la capitalización.
       </p>
 
@@ -3262,12 +3641,12 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
             Exigen pagar <strong class="mono">${FM.formatCurrency(simple.montoFinal)}</strong> (Simple) o
             <strong class="mono">${FM.formatCurrency(compuesto.montoFinal)}</strong> (Compuesto) en un único desembolso al mes ${params.plazo},
             generando un sobrecosto de <strong class="mono">${FM.formatCurrency(c.ahorroAlemanVsSimple)}</strong> a
-            <strong class="mono">${FM.formatCurrency(c.ahorroAlemanVsCompuesto)}</strong> respecto al Sistema Alemán.
+            <strong class="mono">${FM.formatCurrency(c.ahorroAlemanVsCompuesto)}</strong> respecto al Sistema Francés.
           </p>
         </div>
 
         <div class="rec-item rec-optimo">
-          <h4>2. Sistema Alemán · Óptimo Financiero</h4>
+          <h4>2. Sistema Francés · Óptimo Financiero</h4>
           <p>
             Ofrece el <strong>menor costo financiero total</strong> (<strong class="mono">${FM.formatCurrency(aleman.totales.totalIntereses)}</strong> en intereses;
             total <strong class="mono">${FM.formatCurrency(aleman.totales.totalCuotas)}</strong>) al amortizar
@@ -3278,11 +3657,11 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
         </div>
 
         <div class="rec-item rec-alternativa">
-          <h4>3. Sistema Francés · Cuidado de Caja</h4>
+          <h4>3. Sistema Alemán · Cuidado de Caja</h4>
           <p>
             Brinda <strong>previsibilidad presupuestaria</strong> con cuota fija de
             <strong class="mono">${FM.formatCurrency(frances.cuotaFija)}</strong> y reduce el desembolso del primer mes en
-            <strong class="mono">${FM.formatCurrency(c.diferenciaPrimeraCuota)}</strong> frente al Alemán, a cambio de
+            <strong class="mono">${FM.formatCurrency(c.diferenciaPrimeraCuota)}</strong> frente al Francés, a cambio de
             <strong class="mono">${FM.formatCurrency(c.ahorroAlemanVsFrances)}</strong> adicionales en intereses totales.
             Ideal si se prioriza proteger la liquidez mensual inicial mientras el nuevo hardware entra en producción.
           </p>
@@ -3371,6 +3750,17 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
           panel.classList.toggle('is-active', panel.id === `tab-${target}`);
         });
 
+        // En móvil, si el usuario estaba muy abajo, devuelve la vista al inicio de la pestaña
+        if (window.innerWidth <= 720) {
+          const tabsBar = document.querySelector('.tabs-bar');
+          if (tabsBar) {
+            const top = tabsBar.getBoundingClientRect().top + window.scrollY;
+            if (window.scrollY > top + 40) {
+              window.scrollTo({ top, behavior: 'smooth' });
+            }
+          }
+        }
+
         // Asegura que los canvas recién visibles ajusten su tamaño correctamente
         requestAnimationFrame(() => charts.resizeAll());
       });
@@ -3432,6 +3822,24 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
           charts.renderComparativaGlobal(state.lastSimulation, metric);
         }
       });
+    });
+    // Ajustar gráficos al cambiar orientación o tamaño de pantalla (móvil <-> escritorio)
+    let lastIsMobile = window.innerWidth <= 640;
+    let resizeTimer = null;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        const nowMobile = window.innerWidth <= 640;
+        if (nowMobile !== lastIsMobile && state.lastSimulation) {
+          lastIsMobile = nowMobile;
+          charts.resetForViewport();
+          charts.renderSimpleVsCompuesto(state.lastSimulation);
+          charts.renderCuotas(state.lastSimulation);
+          charts.renderComposicion(state.lastSimulation, state.composicionSystem);
+          charts.renderComparativaGlobal(state.lastSimulation, state.globalMetric);
+        }
+        charts.resizeAll();
+      }, 180);
     });
   }
 

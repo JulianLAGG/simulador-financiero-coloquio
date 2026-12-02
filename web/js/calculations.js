@@ -393,7 +393,7 @@
     const escenarios = [
       {
         id: 'aleman',
-        nombre: 'Sistema Alemán',
+        nombre: 'Sistema Francés',
         subtitulo: 'Amortización real constante',
         modalidad: 'Cuotas mensuales decrecientes',
         totalIntereses: aleman.totales.totalIntereses,
@@ -405,7 +405,7 @@
       },
       {
         id: 'frances',
-        nombre: 'Sistema Francés',
+        nombre: 'Sistema Alemán',
         subtitulo: 'Cuota periódica constante',
         modalidad: 'Cuotas mensuales fijas',
         totalIntereses: frances.totales.totalIntereses,

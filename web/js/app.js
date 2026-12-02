@@ -238,7 +238,7 @@
     const comp = sim.comparativa;
     if (comp.tasaCero) {
       dom.amortInsightBar.innerHTML = `
-        <span>Con <strong>tasa 0%</strong>, tanto el Sistema Francés como el Sistema Alemán producen cuotas idénticas de
+        <span>Con <strong>tasa 0%</strong>, tanto el Sistema Alemán como el Sistema Francés producen cuotas idénticas de
         <strong class="mono">${FM.formatCurrency(sim.frances.cuotaFija)}</strong> sin costo financiero.</span>
       `;
     } else if (sim.params.plazo === 1) {
@@ -248,10 +248,10 @@
       `;
     } else {
       dom.amortInsightBar.innerHTML = `
-        <span>El <strong>Sistema Alemán</strong> ahorra <strong class="mono">${FM.formatCurrency(comp.ahorroAlemanVsFrances)}</strong>
-        en intereses frente al Francés (<span class="mono">${FM.formatPercent(comp.ahorroAlemanVsFrancesPct)}</span> menos).
+        <span>El <strong>Sistema Francés</strong> ahorra <strong class="mono">${FM.formatCurrency(comp.ahorroAlemanVsFrances)}</strong>
+        en intereses frente al Alemán (<span class="mono">${FM.formatPercent(comp.ahorroAlemanVsFrancesPct)}</span> menos).
         Su primera cuota exige <strong class="mono">+${FM.formatCurrency(comp.diferenciaPrimeraCuota)}</strong> adicionales, pero a partir del
-        <strong>mes ${comp.mesCruceCuotas}</strong> pasa a ser más baja que la cuota fija del Francés.</span>
+        <strong>mes ${comp.mesCruceCuotas}</strong> pasa a ser más baja que la cuota fija del Alemán.</span>
       `;
     }
 
@@ -281,7 +281,7 @@
     const diffC1 = comp.diferenciaPrimeraCuota;
     dom.kpiDiferenciaCuota1.textContent = diffC1 > 0 ? `+${FM.formatCurrency(diffC1)}` : FM.formatCurrency(diffC1);
     dom.kpiMesCruce.textContent = comp.mesCruceCuotas
-      ? `Alemán menor desde mes ${comp.mesCruceCuotas}`
+      ? `Francés menor desde mes ${comp.mesCruceCuotas}`
       : 'Cuotas equivalentes';
 
     dom.tbodyComparativaGlobal.innerHTML = comp.escenarios
@@ -337,7 +337,7 @@
     }
 
     const cruceTexto = c.mesCruceCuotas
-      ? `A partir del <strong>mes ${c.mesCruceCuotas}</strong>, la cuota del Sistema Alemán desciende por debajo de la cuota fija del Francés.`
+      ? `A partir del <strong>mes ${c.mesCruceCuotas}</strong>, la cuota del Sistema Francés desciende por debajo de la cuota fija del Alemán.`
       : `Para un plazo de 1 mes, ambos sistemas resultan equivalentes.`;
 
     dom.recommendationContent.innerHTML = `
@@ -346,8 +346,8 @@
         <strong class="mono">${FM.formatPercent(params.tasaMensualPct)}</strong> (<span class="mono">TNA ${FM.formatPercent(params.tnaPct)}</span>)
         durante <strong class="mono">${params.plazo} meses</strong>, la diferencia entre la opción más cara y la más eficiente alcanza
         <strong class="mono" style="color:var(--emerald)">${FM.formatCurrency(c.ahorroAlemanVsCompuesto)}</strong>.
-        El <strong>Sistema Alemán</strong> permite ahorrar <strong class="mono" style="color:var(--emerald)">${FM.formatCurrency(c.ahorroAlemanVsFrances)}</strong>
-        frente al Sistema Francés, mientras que el <strong>Interés Compuesto</strong> resulta
+        El <strong>Sistema Francés</strong> permite ahorrar <strong class="mono" style="color:var(--emerald)">${FM.formatCurrency(c.ahorroAlemanVsFrances)}</strong>
+        frente al Sistema Alemán, mientras que el <strong>Interés Compuesto</strong> resulta
         <strong class="mono" style="color:var(--rose)">${FM.formatCurrency(c.brechaCompuestoVsSimple)}</strong> más costoso que el Interés Simple por el efecto exponencial de la capitalización.
       </p>
 
@@ -359,12 +359,12 @@
             Exigen pagar <strong class="mono">${FM.formatCurrency(simple.montoFinal)}</strong> (Simple) o
             <strong class="mono">${FM.formatCurrency(compuesto.montoFinal)}</strong> (Compuesto) en un único desembolso al mes ${params.plazo},
             generando un sobrecosto de <strong class="mono">${FM.formatCurrency(c.ahorroAlemanVsSimple)}</strong> a
-            <strong class="mono">${FM.formatCurrency(c.ahorroAlemanVsCompuesto)}</strong> respecto al Sistema Alemán.
+            <strong class="mono">${FM.formatCurrency(c.ahorroAlemanVsCompuesto)}</strong> respecto al Sistema Francés.
           </p>
         </div>
 
         <div class="rec-item rec-optimo">
-          <h4>2. Sistema Alemán · Óptimo Financiero</h4>
+          <h4>2. Sistema Francés · Óptimo Financiero</h4>
           <p>
             Ofrece el <strong>menor costo financiero total</strong> (<strong class="mono">${FM.formatCurrency(aleman.totales.totalIntereses)}</strong> en intereses;
             total <strong class="mono">${FM.formatCurrency(aleman.totales.totalCuotas)}</strong>) al amortizar
@@ -375,11 +375,11 @@
         </div>
 
         <div class="rec-item rec-alternativa">
-          <h4>3. Sistema Francés · Cuidado de Caja</h4>
+          <h4>3. Sistema Alemán · Cuidado de Caja</h4>
           <p>
             Brinda <strong>previsibilidad presupuestaria</strong> con cuota fija de
             <strong class="mono">${FM.formatCurrency(frances.cuotaFija)}</strong> y reduce el desembolso del primer mes en
-            <strong class="mono">${FM.formatCurrency(c.diferenciaPrimeraCuota)}</strong> frente al Alemán, a cambio de
+            <strong class="mono">${FM.formatCurrency(c.diferenciaPrimeraCuota)}</strong> frente al Francés, a cambio de
             <strong class="mono">${FM.formatCurrency(c.ahorroAlemanVsFrances)}</strong> adicionales en intereses totales.
             Ideal si se prioriza proteger la liquidez mensual inicial mientras el nuevo hardware entra en producción.
           </p>
@@ -468,6 +468,17 @@
           panel.classList.toggle('is-active', panel.id === `tab-${target}`);
         });
 
+        // En móvil, si el usuario estaba muy abajo, devuelve la vista al inicio de la pestaña
+        if (window.innerWidth <= 720) {
+          const tabsBar = document.querySelector('.tabs-bar');
+          if (tabsBar) {
+            const top = tabsBar.getBoundingClientRect().top + window.scrollY;
+            if (window.scrollY > top + 40) {
+              window.scrollTo({ top, behavior: 'smooth' });
+            }
+          }
+        }
+
         // Asegura que los canvas recién visibles ajusten su tamaño correctamente
         requestAnimationFrame(() => charts.resizeAll());
       });
@@ -529,6 +540,24 @@
           charts.renderComparativaGlobal(state.lastSimulation, metric);
         }
       });
+    });
+    // Ajustar gráficos al cambiar orientación o tamaño de pantalla (móvil <-> escritorio)
+    let lastIsMobile = window.innerWidth <= 640;
+    let resizeTimer = null;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        const nowMobile = window.innerWidth <= 640;
+        if (nowMobile !== lastIsMobile && state.lastSimulation) {
+          lastIsMobile = nowMobile;
+          charts.resetForViewport();
+          charts.renderSimpleVsCompuesto(state.lastSimulation);
+          charts.renderCuotas(state.lastSimulation);
+          charts.renderComposicion(state.lastSimulation, state.composicionSystem);
+          charts.renderComparativaGlobal(state.lastSimulation, state.globalMetric);
+        }
+        charts.resizeAll();
+      }, 180);
     });
   }
 

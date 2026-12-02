@@ -2,7 +2,8 @@
 <html lang="es-AR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7f4ef" />
   <title>Simulador Financiero · Coloquio Matemática Financiera – IES Santa María</title>
   <link rel="stylesheet" href="css/styles.css" />
 </head>
@@ -174,7 +175,7 @@
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="amortizacion">
           <span class="tab-step">2</span>
           <span>Amortización</span>
-          <span class="tab-sub">Francés vs. Alemán</span>
+          <span class="tab-sub">Alemán vs. Francés</span>
         </button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="comparativa">
           <span class="tab-step">3</span>
@@ -272,8 +273,8 @@
             <p class="panel-sub">Crecimiento lineal (tasa sobre capital original) frente a crecimiento exponencial (interés sobre interés).</p>
           </div>
           <div class="legend-pills">
-            <span class="legend-pill"><i class="dot dot-amber"></i> Interés Simple (recta)</span>
-            <span class="legend-pill"><i class="dot dot-rose"></i> Interés Compuesto (curva)</span>
+            <span class="legend-pill"><i class="dot dot-chart-simple"></i> Interés Simple (recta)</span>
+            <span class="legend-pill"><i class="dot dot-chart-compuesto"></i> Interés Compuesto (curva)</span>
           </div>
         </div>
         <div class="chart-wrap chart-tall">
@@ -335,17 +336,17 @@
         <div>
           <h2>Módulo C · Sistemas de Amortización de Préstamos</h2>
           <p>
-            Cuotas periódicas con devolución gradual del capital: <strong>Sistema Francés (cuota fija)</strong>
-            vs. <strong>Sistema Alemán (amortización real constante)</strong>.
+            Cuotas periódicas con devolución gradual del capital: <strong>Sistema Alemán (cuota fija)</strong>
+            vs. <strong>Sistema Francés (amortización real constante)</strong>.
           </p>
         </div>
       </div>
 
-      <!-- KPIs Francés vs Alemán -->
+      <!-- KPIs Alemán vs Francés -->
       <div class="kpi-grid kpi-grid-2">
         <article class="kpi-card accent-sky">
           <div class="kpi-header">
-            <span class="kpi-badge badge-sky">Sistema Francés · Cuota Constante</span>
+            <span class="kpi-badge badge-sky">Sistema Alemán · Cuota Constante</span>
           </div>
           <div class="kpi-main">
             <span class="kpi-label">Cuota Mensual Fija</span>
@@ -369,7 +370,7 @@
 
         <article class="kpi-card accent-emerald">
           <div class="kpi-header">
-            <span class="kpi-badge badge-emerald">Sistema Alemán · Amortización Constante</span>
+            <span class="kpi-badge badge-emerald">Sistema Francés · Amortización Constante</span>
           </div>
           <div class="kpi-main">
             <span class="kpi-label">Amortización Real Fija (t)</span>
@@ -401,7 +402,7 @@
           <div class="panel-header">
             <div>
               <h3>Evolución de la Cuota Mensual</h3>
-              <p class="panel-sub">Cuota constante (Francés) vs. cuota decreciente (Alemán).</p>
+              <p class="panel-sub">Cuota constante (Alemán) vs. cuota decreciente (Francés).</p>
             </div>
           </div>
           <div class="chart-wrap">
@@ -416,8 +417,8 @@
               <p class="panel-sub">Proporción de Amortización Real e Interés en cada período.</p>
             </div>
             <div class="segmented-control" role="group" aria-label="Seleccionar sistema para composición">
-              <button type="button" class="seg-btn is-active" data-comp-system="frances">Francés</button>
-              <button type="button" class="seg-btn" data-comp-system="aleman">Alemán</button>
+              <button type="button" class="seg-btn is-active" data-comp-system="frances">Alemán</button>
+              <button type="button" class="seg-btn" data-comp-system="aleman">Francés</button>
             </div>
           </div>
           <div class="chart-wrap">
@@ -434,8 +435,8 @@
             <p class="panel-sub">Evolución exacta del saldo de deuda, cuota, interés y amortización real período a período.</p>
           </div>
           <div class="segmented-control" role="group" aria-label="Selector de cuadro de marcha">
-            <button type="button" class="seg-btn is-active" data-marcha-view="frances">Sistema Francés</button>
-            <button type="button" class="seg-btn" data-marcha-view="aleman">Sistema Alemán</button>
+            <button type="button" class="seg-btn is-active" data-marcha-view="frances">Sistema Alemán</button>
+            <button type="button" class="seg-btn" data-marcha-view="aleman">Sistema Francés</button>
             <button type="button" class="seg-btn" data-marcha-view="ambos">Ver Ambos</button>
           </div>
         </div>
@@ -443,7 +444,7 @@
         <div id="wrapMarchaFrances" class="marcha-block">
           <div class="marcha-title">
             <span class="dot dot-sky"></span>
-            <h4>Cuadro de Marcha · Sistema Francés (Cuota Constante)</h4>
+            <h4>Cuadro de Marcha · Sistema Alemán (Cuota Constante)</h4>
           </div>
           <div class="table-scroll">
             <table class="fin-table">
@@ -466,7 +467,7 @@
         <div id="wrapMarchaAleman" class="marcha-block is-hidden">
           <div class="marcha-title">
             <span class="dot dot-emerald"></span>
-            <h4>Cuadro de Marcha · Sistema Alemán (Amortización Real Constante)</h4>
+            <h4>Cuadro de Marcha · Sistema Francés (Amortización Real Constante)</h4>
           </div>
           <div class="table-scroll">
             <table class="fin-table">
@@ -504,7 +505,7 @@
       <!-- KPIs de Decisión -->
       <div class="kpi-grid kpi-grid-4">
         <article class="kpi-card accent-emerald">
-          <span class="kpi-label">Ahorro Alemán vs. Francés</span>
+          <span class="kpi-label">Ahorro Francés vs. Alemán</span>
           <strong id="kpiAhorroAlemanFrances" class="kpi-value mono">$46.565,18</strong>
           <span id="kpiAhorroAlemanFrancesPct" class="kpi-footnote mono">6,69% menos en intereses</span>
         </article>
@@ -516,15 +517,15 @@
         </article>
 
         <article class="kpi-card accent-sky">
-          <span class="kpi-label">Ahorro Alemán vs. Compuesto</span>
+          <span class="kpi-label">Ahorro Francés vs. Compuesto</span>
           <strong id="kpiAhorroAlemanCompuesto" class="kpi-value mono">$852.580,55</strong>
           <span class="kpi-footnote">Mayor economía total</span>
         </article>
 
         <article class="kpi-card accent-amber">
-          <span class="kpi-label">Esfuerzo Inicial Extra (Alemán)</span>
+          <span class="kpi-label">Esfuerzo Inicial Extra (Francés)</span>
           <strong id="kpiDiferenciaCuota1" class="kpi-value mono">+$41.952,90</strong>
-          <span id="kpiMesCruce" class="kpi-footnote">Alemán menor desde mes 7</span>
+          <span id="kpiMesCruce" class="kpi-footnote">Francés menor desde mes 7</span>
         </article>
       </div>
 

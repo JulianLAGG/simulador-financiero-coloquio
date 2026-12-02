@@ -70,6 +70,7 @@
 html {
   scroll-behavior: smooth;
   color-scheme: light;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -80,6 +81,7 @@ body {
   font-family: var(--font-sans);
   font-size: 15px;
   line-height: 1.55;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -783,6 +785,8 @@ input[type='range']::-moz-range-thumb {
 .dot-rose { background: var(--rust); }
 .dot-sky { background: var(--slate-blue); }
 .dot-emerald { background: var(--sage); }
+.dot-chart-simple { background: #2563eb; }
+.dot-chart-compuesto { background: #dc2626; }
 
 .charts-grid-2 {
   display: grid;
@@ -857,6 +861,7 @@ input[type='range']::-moz-range-thumb {
 .table-scroll {
   width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-subtle);
   background: #fbf9f6;
@@ -1124,29 +1129,335 @@ input[type='range']::-moz-range-thumb {
 }
 
 @media (max-width: 720px) {
+  .container {
+    padding: 0 14px;
+  }
+
+  /* Header compacto para móvil */
+  .top-header {
+    padding: 12px 0;
+  }
+
+  .header-inner {
+    gap: 10px;
+  }
+
+  .brand {
+    gap: 10px;
+  }
+
+  .brand-kicker {
+    font-size: 10px;
+  }
+
+  .brand-title {
+    font-size: 18px;
+    line-height: 1.25;
+  }
+
+  .status-pill {
+    font-size: 11.5px;
+    padding: 4px 10px;
+  }
+
+  /* Panel de control cómodo para touch */
   .control-dock {
     position: static;
+    padding: 10px 0 12px;
+  }
+
+  .control-top-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .control-desc {
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+
+  .control-presets {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+  }
+
+  .control-presets .btn {
+    width: 100%;
+    min-height: 42px;
+    padding: 8px 10px;
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+
+  .controls-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .param-box {
+    padding: 11px 12px;
+  }
+
+  .param-header {
+    flex-wrap: wrap;
+    row-gap: 2px;
+  }
+
+  /* Evita zoom automático en iOS al enfocar inputs */
+  .input-with-unit input[type='number'] {
+    font-size: 16px;
+    padding: 8px 6px;
+  }
+
+  /* Sliders más fáciles de arrastrar con el dedo */
+  input[type='range'] {
+    height: 8px;
+    margin: 4px 0;
+  }
+
+  input[type='range']::-webkit-slider-thumb {
+    width: 24px;
+    height: 24px;
+  }
+
+  input[type='range']::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+  }
+
+  /* Barra de pestañas fija (sticky) y compacta en 3 columnas */
+  .tabs-bar {
+    position: sticky;
+    top: 0;
+    z-index: 45;
+    margin-top: 0;
+    padding: 8px 0;
+    background: rgba(235, 229, 220, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-subtle);
   }
 
   .tabs-pill-group {
-    grid-template-columns: 1fr;
-    border-radius: var(--radius-md);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    padding: 4px;
+    border-radius: 16px;
   }
 
-  .controls-grid,
+  .tab-btn {
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 5px;
+    min-height: 54px;
+    border-radius: 12px;
+    font-size: 11.5px;
+    line-height: 1.2;
+  }
+
+  .tab-step {
+    width: 20px;
+    height: 20px;
+    font-size: 11px;
+  }
+
+  /* Contenido principal y encabezados */
+  .main-content {
+    padding-top: 16px;
+    padding-bottom: calc(36px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .tab-panel {
+    gap: 14px;
+  }
+
+  .section-heading h2 {
+    font-size: 19px;
+    line-height: 1.25;
+  }
+
+  .section-heading p {
+    font-size: 13px;
+  }
+
+  /* KPIs y Paneles */
+  .kpi-grid,
   .kpi-grid-2,
   .kpi-grid-3,
   .kpi-grid-4,
   .rec-cards-grid,
   .modal-body {
     grid-template-columns: 1fr;
+    gap: 12px;
   }
 
-  .kpi-footer-3 {
-    grid-template-columns: 1fr;
+  .kpi-card {
+    padding: 15px 16px;
+    border-radius: var(--radius-md);
+    gap: 10px;
   }
 
   .kpi-value {
-    font-size: 22px;
+    font-size: 21px;
+    word-break: break-word;
+  }
+
+  .kpi-footer-3 {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+  }
+
+  .kpi-footer-3 > div {
+    flex: 1 1 125px;
+    min-width: 0;
+  }
+
+  .insight-banner {
+    padding: 12px 14px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .panel-card {
+    padding: 15px 13px;
+    border-radius: var(--radius-md);
+  }
+
+  .panel-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .panel-header h3 {
+    font-size: 16.5px;
+    line-height: 1.25;
+  }
+
+  .panel-sub {
+    font-size: 12.5px;
+  }
+
+  .legend-pills {
+    gap: 10px;
+    font-size: 12px;
+  }
+
+  /* Controles segmentados a todo lo ancho */
+  .segmented-control {
+    display: flex;
+    width: 100%;
+    padding: 3px;
+  }
+
+  .seg-btn {
+    flex: 1;
+    padding: 8px 6px;
+    min-height: 38px;
+    font-size: 12px;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  /* Gráficos con altura óptima para pantalla de celular */
+  .chart-wrap {
+    height: 250px;
+  }
+
+  .chart-tall {
+    height: 270px;
+  }
+
+  /* Tablas táctiles con primera columna fija */
+  .table-scroll {
+    border-radius: var(--radius-sm);
+    position: relative;
+  }
+
+  .fin-table {
+    font-size: 12.5px;
+  }
+
+  .fin-table thead th {
+    font-size: 10.5px;
+    padding: 10px 10px;
+  }
+
+  .fin-table td,
+  .fin-table tfoot td {
+    padding: 9px 10px;
+  }
+
+  .fin-table th:first-child,
+  .fin-table td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    box-shadow: 2px 0 6px -4px rgba(45, 37, 30, 0.18);
+  }
+
+  .fin-table thead th:first-child {
+    z-index: 3;
+    background: #ede6dc;
+  }
+
+  .fin-table tbody tr td:first-child {
+    background: #fbf9f6;
+  }
+
+  .fin-table tbody tr:nth-child(even) td:first-child {
+    background: #f5f1ea;
+  }
+
+  .fin-table tfoot td:first-child {
+    background: #eae2d6;
+  }
+
+  /* Recomendación y pie de página */
+  .rec-lead {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .rec-item {
+    padding: 14px;
+  }
+
+  .rec-item h4 {
+    font-size: 15px;
+  }
+
+  .rec-item p {
+    font-size: 13px;
+  }
+
+  .site-footer {
+    padding: 16px 0 calc(20px + env(safe-area-inset-bottom, 0px));
+    text-align: center;
+  }
+
+  .footer-inner {
+    justify-content: center;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 390px) {
+  .control-presets {
+    grid-template-columns: 1fr;
+  }
+
+  .tab-btn {
+    font-size: 10.8px;
+    padding: 7px 3px;
+  }
+
+  .kpi-value {
+    font-size: 19.5px;
   }
 }
