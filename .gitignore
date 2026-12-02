@@ -1,0 +1,9 @@
+# Archivos empaquetados y guion privado de exposición (no se suben al repo público)
+*.zip
+GUION_EXPOSICION_PROFE.md
+
+# Archivos temporales del sistema y Python
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db

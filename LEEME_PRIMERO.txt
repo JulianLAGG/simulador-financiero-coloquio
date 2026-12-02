@@ -1,0 +1,44 @@
+======================================================================
+  SIMULADOR FINANCIERO - COLOQUIO DE MATEMATICA FINANCIERA
+  IES Santa Maria - Tecnicatura Superior en Desarrollo de Software
+======================================================================
+
+IMPORTANTE SI BAJASTE EL ARCHIVO .ZIP DE GOOGLE DRIVE:
+Antes de abrir nada, hace clic derecho sobre el .zip y elegi
+"Extraer todo..." para descomprimir la carpeta en tu compu.
+
+----------------------------------------------------------------------
+1. COMO ABRIR EL SIMULADOR (FUNCIONA EN WINDOWS, MAC, LINUX Y CELULAR)
+----------------------------------------------------------------------
+
+OPCION MAS FACIL (RECOMENDADA - SIN INSTALAR NADA, 100% OFFLINE):
+  -> Hace DOBLE CLIC en el archivo:
+       Simulador_Financiero_Portable.html
+
+  Se abre directo en Chrome, Edge o Firefox con todos los graficos,
+  tablas y el boton de "Descargar Excel" funcionando al 100%.
+
+OPCION ALTERNATIVA EN WINDOWS:
+  -> Hace DOBLE CLIC en:
+       abrir_windows.bat
+  (Si tenes Python 3 instalado levanta un servidor local; si no,
+   abre automaticamente el navegador con el simulador.)
+
+OPCION ALTERNATIVA EN LINUX / MAC:
+  -> Ejecuta en terminal:  ./abrir_linux.sh   o   python3 app.py
+
+----------------------------------------------------------------------
+2. ARCHIVOS PARA ESTUDIAR Y EXPONER
+----------------------------------------------------------------------
+
+- GUION_EXPOSICION_PROFE.md
+    Paso a paso de que mostrar y que decirle al profe de Matematica
+    para responder todas las preguntas del trabajo (incluye division
+    de roles y posibles repreguntas).
+
+- EXPLICACION_DEL_CODIGO.md
+    Explicacion clara y en criollo de todo lo que pasa por detras en
+    el codigo (archivos, formulas, graficos y exportacion a Excel).
+
+- README.md
+    Documentacion tecnica completa del proyecto.

@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador Financiero · Coloquio Matemática Financiera – IES Santa María</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <!-- Encabezado principal -->
+  <header class="top-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <div>
+          <p class="brand-kicker">IES Santa María · Matemática Financiera</p>
+          <h1 class="brand-title">Simulador Financiero <span class="title-accent">Consultora IT</span></h1>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span class="status-pill">Consultora Financiera</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Panel de Control Sticky -->
+  <section class="control-dock" aria-label="Panel de parámetros de simulación">
+    <div class="container">
+      <div class="control-card">
+        <div class="control-top-row">
+          <div class="control-intro">
+            <p class="control-desc">
+              Evaluación de financiación para <strong>renovación de servidores y estaciones de trabajo</strong>.
+            </p>
+          </div>
+          <div class="control-presets">
+            <button id="btnExportExcel" type="button" class="btn btn-sage btn-sm" title="Descargar toda la simulación en un libro Excel (.xlsx)">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <path d="M12 18v-6" />
+                <path d="M9 15l3 3 3-3" />
+              </svg>
+              Descargar Excel
+            </button>
+            <button id="btnResetBase" type="button" class="btn btn-primary btn-sm">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                <path d="M3 3v5h5" />
+              </svg>
+              Restaurar caso base
+            </button>
+          </div>
+        </div>
+
+        <div class="controls-grid">
+          <!-- Capital Inicial C0 -->
+          <div class="param-box">
+            <div class="param-header">
+              <label for="inputCapital" class="param-label">Capital Inicial (<span>C<sub>0</sub></span>)</label>
+              <span id="displayCapital" class="param-live mono">$2.500.000,00</span>
+            </div>
+            <div class="input-with-unit">
+              <span class="unit-prefix">$</span>
+              <input
+                id="inputCapital"
+                type="number"
+                min="1"
+                step="50000"
+                value="2500000"
+                aria-label="Capital Inicial en pesos"
+              />
+            </div>
+            <input
+              id="sliderCapital"
+              type="range"
+              min="100000"
+              max="20000000"
+              step="50000"
+              value="2500000"
+              aria-label="Deslizador de Capital Inicial"
+            />
+            <div class="range-hints mono">
+              <span>$100k</span>
+              <span>Base: $2,5M</span>
+              <span>$20M</span>
+            </div>
+          </div>
+
+          <!-- Tasa Efectiva Mensual i -->
+          <div class="param-box">
+            <div class="param-header">
+              <label for="inputTasa" class="param-label">Tasa Efectiva Mensual (<span>i</span>)</label>
+              <span id="displayTasaEquiv" class="param-equiv mono">TNA 48,00% · TEA 60,10%</span>
+            </div>
+            <div class="input-with-unit">
+              <input
+                id="inputTasa"
+                type="number"
+                min="0"
+                max="100"
+                step="0.25"
+                value="4"
+                aria-label="Tasa efectiva mensual en porcentaje"
+              />
+              <span class="unit-suffix">% mensual</span>
+            </div>
+            <input
+              id="sliderTasa"
+              type="range"
+              min="0"
+              max="15"
+              step="0.25"
+              value="4"
+              aria-label="Deslizador de Tasa Efectiva Mensual"
+            />
+            <div class="range-hints mono">
+              <span>0%</span>
+              <span>Base: 4%</span>
+              <span>15%</span>
+            </div>
+          </div>
+
+          <!-- Plazo n -->
+          <div class="param-box">
+            <div class="param-header">
+              <label for="inputPlazo" class="param-label">Plazo (<span>n</span>)</label>
+              <span id="displayPlazoEquiv" class="param-equiv mono">12 meses (1 año)</span>
+            </div>
+            <div class="input-with-unit">
+              <input
+                id="inputPlazo"
+                type="number"
+                min="1"
+                max="120"
+                step="1"
+                value="12"
+                aria-label="Plazo en meses"
+              />
+              <span class="unit-suffix">meses</span>
+            </div>
+            <input
+              id="sliderPlazo"
+              type="range"
+              min="1"
+              max="60"
+              step="1"
+              value="12"
+              aria-label="Deslizador de Plazo en meses"
+            />
+            <div class="range-hints mono">
+              <span>1 mes</span>
+              <span>Base: 12m</span>
+              <span>60 meses</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Navegación por Pestañas (Estructura del Coloquio) -->
+  <nav class="tabs-bar" aria-label="Módulos del coloquio">
+    <div class="container tabs-inner">
+      <div class="tabs-pill-group" role="tablist">
+        <button class="tab-btn is-active" role="tab" aria-selected="true" data-tab="regimenes">
+          <span class="tab-step">1</span>
+          <span>Regímenes de Interés</span>
+          <span class="tab-sub">Simple vs. Compuesto</span>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="amortizacion">
+          <span class="tab-step">2</span>
+          <span>Amortización</span>
+          <span class="tab-sub">Francés vs. Alemán</span>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="comparativa">
+          <span class="tab-step">3</span>
+          <span>Comparativa y Conclusión</span>
+          <span class="tab-sub">Resumen Ejecutivo</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Contenido Principal -->
+  <main class="container main-content">
+    <!-- ===============================================================
+         PESTAÑA 1: REGÍMENES DE INTERÉS (MÓDULOS A Y B)
+         =============================================================== -->
+    <section id="tab-regimenes" class="tab-panel is-active" role="tabpanel">
+      <div class="section-heading">
+        <div>
+          <h2>Módulos A y B · Regímenes de Interés (Pago único al vencimiento)</h2>
+          <p>
+            Comparación entre <strong>financiación directa de proveedor (Interés Simple)</strong> y
+            <strong>línea de crédito comercial con capitalización mensual (Interés Compuesto)</strong>.
+          </p>
+        </div>
+      </div>
+
+      <!-- KPIs Módulos A y B -->
+      <div class="kpi-grid kpi-grid-3">
+        <article class="kpi-card accent-amber">
+          <div class="kpi-header">
+            <span class="kpi-badge badge-amber">Módulo A · Interés Simple</span>
+          </div>
+          <div class="kpi-main">
+            <span class="kpi-label">Monto Final a Pagar</span>
+            <strong id="kpiSimpleMonto" class="kpi-value mono">$3.700.000,00</strong>
+          </div>
+          <div class="kpi-footer">
+            <div>
+              <span class="kpi-sublabel">Interés Total</span>
+              <span id="kpiSimpleInteres" class="kpi-subval mono">$1.200.000,00</span>
+            </div>
+            <div>
+              <span class="kpi-sublabel">Interés Mensual Fijo</span>
+              <span id="kpiSimpleMensual" class="kpi-subval mono">$100.000,00</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="kpi-card accent-rose">
+          <div class="kpi-header">
+            <span class="kpi-badge badge-rose">Módulo B · Interés Compuesto</span>
+          </div>
+          <div class="kpi-main">
+            <span class="kpi-label">Monto Final a Pagar</span>
+            <strong id="kpiCompuestoMonto" class="kpi-value mono">$4.002.580,55</strong>
+          </div>
+          <div class="kpi-footer">
+            <div>
+              <span class="kpi-sublabel">Interés Acumulado</span>
+              <span id="kpiCompuestoInteres" class="kpi-subval mono">$1.502.580,55</span>
+            </div>
+            <div>
+              <span class="kpi-sublabel">Último Interés Mensual</span>
+              <span id="kpiCompuestoUltimoMes" class="kpi-subval mono">$153.945,41</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="kpi-card accent-sky">
+          <div class="kpi-header">
+            <span class="kpi-badge badge-sky">Efecto Capitalización</span>
+          </div>
+          <div class="kpi-main">
+            <span class="kpi-label">Brecha Compuesto vs. Simple</span>
+            <strong id="kpiBrechaSimpleComp" class="kpi-value mono">$302.580,55</strong>
+          </div>
+          <div class="kpi-footer">
+            <div>
+              <span class="kpi-sublabel">Sobrecosto en Intereses</span>
+              <span id="kpiBrechaPct" class="kpi-subval mono">+25,22%</span>
+            </div>
+            <div>
+              <span class="kpi-sublabel">Comportamiento</span>
+              <span class="kpi-subval">Lineal vs. Exponencial</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Gráfico Obligatorio 1 -->
+      <article class="panel-card">
+        <div class="panel-header">
+          <div>
+            <h3>Evolución del Monto: Interés Simple vs. Interés Compuesto</h3>
+            <p class="panel-sub">Crecimiento lineal (tasa sobre capital original) frente a crecimiento exponencial (interés sobre interés).</p>
+          </div>
+          <div class="legend-pills">
+            <span class="legend-pill"><i class="dot dot-amber"></i> Interés Simple (recta)</span>
+            <span class="legend-pill"><i class="dot dot-rose"></i> Interés Compuesto (curva)</span>
+          </div>
+        </div>
+        <div class="chart-wrap chart-tall">
+          <canvas id="chartSimpleVsCompuesto"></canvas>
+        </div>
+      </article>
+
+      <!-- Tablas de Evolución (Módulo A y Módulo B) -->
+      <article class="panel-card">
+        <div class="panel-header panel-header-wrap">
+          <div>
+            <h3 id="tituloTablaRegimenes">Evolución Mes a Mes: Interés Simple vs. Compuesto</h3>
+            <p class="panel-sub">Detalle desde el momento inicial (mes 0) hasta el vencimiento (mes n).</p>
+          </div>
+          <div class="segmented-control" role="group" aria-label="Vista de tabla de regímenes">
+            <button type="button" class="seg-btn is-active" data-regimen-view="comparativa">Comparativa (A + B)</button>
+            <button type="button" class="seg-btn" data-regimen-view="simple">Solo Interés Simple (A)</button>
+          </div>
+        </div>
+
+        <div id="wrapTablaRegimenComparativa" class="table-scroll">
+          <table class="fin-table">
+            <thead>
+              <tr>
+                <th>Mes (k)</th>
+                <th class="num">Interés Simple Acum.</th>
+                <th class="num">Monto Simple</th>
+                <th class="num">Interés Comp. Acum.</th>
+                <th class="num">Monto Compuesto</th>
+                <th class="num">Diferencia (Comp. − Simp.)</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyRegimenComparativa"></tbody>
+          </table>
+        </div>
+
+        <div id="wrapTablaRegimenSimple" class="table-scroll is-hidden">
+          <table class="fin-table">
+            <thead>
+              <tr>
+                <th>Mes (k)</th>
+                <th class="num">Capital Base (C₀)</th>
+                <th class="num">Interés del Mes (I<sub>mes</sub>)</th>
+                <th class="num">Interés Acumulado (I<sub>k</sub>)</th>
+                <th class="num">Monto Acumulado (M<sub>k</sub>)</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyRegimenSimple"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===============================================================
+         PESTAÑA 2: SISTEMAS DE AMORTIZACIÓN (MÓDULO C)
+         =============================================================== -->
+    <section id="tab-amortizacion" class="tab-panel" role="tabpanel">
+      <div class="section-heading">
+        <div>
+          <h2>Módulo C · Sistemas de Amortización de Préstamos</h2>
+          <p>
+            Cuotas periódicas con devolución gradual del capital: <strong>Sistema Francés (cuota fija)</strong>
+            vs. <strong>Sistema Alemán (amortización real constante)</strong>.
+          </p>
+        </div>
+      </div>
+
+      <!-- KPIs Francés vs Alemán -->
+      <div class="kpi-grid kpi-grid-2">
+        <article class="kpi-card accent-sky">
+          <div class="kpi-header">
+            <span class="kpi-badge badge-sky">Sistema Francés · Cuota Constante</span>
+          </div>
+          <div class="kpi-main">
+            <span class="kpi-label">Cuota Mensual Fija</span>
+            <strong id="kpiFrancesCuota" class="kpi-value mono">$266.380,43</strong>
+          </div>
+          <div class="kpi-footer kpi-footer-3">
+            <div>
+              <span class="kpi-sublabel">Interés Total</span>
+              <span id="kpiFrancesInteres" class="kpi-subval mono">$696.565,18</span>
+            </div>
+            <div>
+              <span class="kpi-sublabel">Total Pagado</span>
+              <span id="kpiFrancesTotal" class="kpi-subval mono">$3.196.565,18</span>
+            </div>
+            <div>
+              <span class="kpi-sublabel">1ª Amortización</span>
+              <span id="kpiFrancesPrimeraAmort" class="kpi-subval mono">$166.380,43</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="kpi-card accent-emerald">
+          <div class="kpi-header">
+            <span class="kpi-badge badge-emerald">Sistema Alemán · Amortización Constante</span>
+          </div>
+          <div class="kpi-main">
+            <span class="kpi-label">Amortización Real Fija (t)</span>
+            <strong id="kpiAlemanAmort" class="kpi-value mono">$208.333,33</strong>
+          </div>
+          <div class="kpi-footer kpi-footer-3">
+            <div>
+              <span class="kpi-sublabel">Cuota 1 → Cuota n</span>
+              <span id="kpiAlemanRangoCuota" class="kpi-subval mono">$308.333,33 → $216.666,67</span>
+            </div>
+            <div>
+              <span class="kpi-sublabel">Interés Total</span>
+              <span id="kpiAlemanInteres" class="kpi-subval mono">$650.000,00</span>
+            </div>
+            <div>
+              <span class="kpi-sublabel">Total Pagado</span>
+              <span id="kpiAlemanTotal" class="kpi-subval mono">$3.150.000,00</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Banda de insight rápido -->
+      <div id="amortInsightBar" class="insight-banner"></div>
+
+      <!-- Gráficos Obligatorios 2 y 3 -->
+      <div class="charts-grid-2">
+        <article class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h3>Evolución de la Cuota Mensual</h3>
+              <p class="panel-sub">Cuota constante (Francés) vs. cuota decreciente (Alemán).</p>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="chartCuotas"></canvas>
+          </div>
+        </article>
+
+        <article class="panel-card">
+          <div class="panel-header panel-header-wrap">
+            <div>
+              <h3>Composición de cada Cuota</h3>
+              <p class="panel-sub">Proporción de Amortización Real e Interés en cada período.</p>
+            </div>
+            <div class="segmented-control" role="group" aria-label="Seleccionar sistema para composición">
+              <button type="button" class="seg-btn is-active" data-comp-system="frances">Francés</button>
+              <button type="button" class="seg-btn" data-comp-system="aleman">Alemán</button>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="chartComposicion"></canvas>
+          </div>
+        </article>
+      </div>
+
+      <!-- Cuadros de Marcha -->
+      <article class="panel-card">
+        <div class="panel-header panel-header-wrap">
+          <div>
+            <h3>Cuadros de Marcha (Tablas de Amortización)</h3>
+            <p class="panel-sub">Evolución exacta del saldo de deuda, cuota, interés y amortización real período a período.</p>
+          </div>
+          <div class="segmented-control" role="group" aria-label="Selector de cuadro de marcha">
+            <button type="button" class="seg-btn is-active" data-marcha-view="frances">Sistema Francés</button>
+            <button type="button" class="seg-btn" data-marcha-view="aleman">Sistema Alemán</button>
+            <button type="button" class="seg-btn" data-marcha-view="ambos">Ver Ambos</button>
+          </div>
+        </div>
+
+        <div id="wrapMarchaFrances" class="marcha-block">
+          <div class="marcha-title">
+            <span class="dot dot-sky"></span>
+            <h4>Cuadro de Marcha · Sistema Francés (Cuota Constante)</h4>
+          </div>
+          <div class="table-scroll">
+            <table class="fin-table">
+              <thead>
+                <tr>
+                  <th>Período (k)</th>
+                  <th class="num">Saldo Inicial</th>
+                  <th class="num">Cuota (C)</th>
+                  <th class="num">Interés (I)</th>
+                  <th class="num">Amortización Real (t)</th>
+                  <th class="num">Saldo Final</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyFrances"></tbody>
+              <tfoot id="tfootFrances"></tfoot>
+            </table>
+          </div>
+        </div>
+
+        <div id="wrapMarchaAleman" class="marcha-block is-hidden">
+          <div class="marcha-title">
+            <span class="dot dot-emerald"></span>
+            <h4>Cuadro de Marcha · Sistema Alemán (Amortización Real Constante)</h4>
+          </div>
+          <div class="table-scroll">
+            <table class="fin-table">
+              <thead>
+                <tr>
+                  <th>Período (k)</th>
+                  <th class="num">Saldo Inicial</th>
+                  <th class="num">Cuota (C)</th>
+                  <th class="num">Interés (I)</th>
+                  <th class="num">Amortización Real (t)</th>
+                  <th class="num">Saldo Final</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyAleman"></tbody>
+              <tfoot id="tfootAleman"></tfoot>
+            </table>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===============================================================
+         PESTAÑA 3: COMPARATIVA GLOBAL Y CONCLUSIÓN (MÓDULO D)
+         =============================================================== -->
+    <section id="tab-comparativa" class="tab-panel" role="tabpanel">
+      <div class="section-heading">
+        <div>
+          <h2>Módulo D · Comparación Global y Recomendación Técnico-Financiera</h2>
+          <p>
+            Síntesis ejecutiva de las cuatro alternativas evaluadas para respaldar la toma de decisión financiera.
+          </p>
+        </div>
+      </div>
+
+      <!-- KPIs de Decisión -->
+      <div class="kpi-grid kpi-grid-4">
+        <article class="kpi-card accent-emerald">
+          <span class="kpi-label">Ahorro Alemán vs. Francés</span>
+          <strong id="kpiAhorroAlemanFrances" class="kpi-value mono">$46.565,18</strong>
+          <span id="kpiAhorroAlemanFrancesPct" class="kpi-footnote mono">6,69% menos en intereses</span>
+        </article>
+
+        <article class="kpi-card accent-rose">
+          <span class="kpi-label">Brecha Compuesto vs. Simple</span>
+          <strong id="kpiCompBrechaGlobal" class="kpi-value mono">$302.580,55</strong>
+          <span id="kpiCompBrechaGlobalPct" class="kpi-footnote mono">+25,22% sobre interés simple</span>
+        </article>
+
+        <article class="kpi-card accent-sky">
+          <span class="kpi-label">Ahorro Alemán vs. Compuesto</span>
+          <strong id="kpiAhorroAlemanCompuesto" class="kpi-value mono">$852.580,55</strong>
+          <span class="kpi-footnote">Mayor economía total</span>
+        </article>
+
+        <article class="kpi-card accent-amber">
+          <span class="kpi-label">Esfuerzo Inicial Extra (Alemán)</span>
+          <strong id="kpiDiferenciaCuota1" class="kpi-value mono">+$41.952,90</strong>
+          <span id="kpiMesCruce" class="kpi-footnote">Alemán menor desde mes 7</span>
+        </article>
+      </div>
+
+      <!-- Gráfico Comparativo de los 4 Escenarios -->
+      <article class="panel-card">
+        <div class="panel-header panel-header-wrap">
+          <div>
+            <h3>Comparación de Costo Financiero por Escenario</h3>
+            <p class="panel-sub">Contraste directo entre los 4 regímenes para el mismo capital, tasa y plazo.</p>
+          </div>
+          <div class="segmented-control" role="group" aria-label="Métrica del gráfico comparativo">
+            <button type="button" class="seg-btn is-active" data-global-metric="intereses">Intereses Totales</button>
+            <button type="button" class="seg-btn" data-global-metric="monto">Monto Total a Pagar</button>
+          </div>
+        </div>
+        <div class="chart-wrap chart-tall">
+          <canvas id="chartComparativaGlobal"></canvas>
+        </div>
+      </article>
+
+      <!-- Tabla Resumen Global -->
+      <article class="panel-card">
+        <div class="panel-header">
+          <div>
+            <h3>Tabla Resumen de Alternativas de Financiación</h3>
+            <p class="panel-sub">Ordenadas desde la opción de menor costo financiero hasta la más onerosa.</p>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="fin-table">
+            <thead>
+              <tr>
+                <th>Escenario</th>
+                <th>Modalidad de Flujo de Caja</th>
+                <th class="num">Total Intereses</th>
+                <th class="num">Monto Total a Pagar</th>
+                <th class="num">Diferencia vs. Óptimo</th>
+                <th>Evaluación</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyComparativaGlobal"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- Bloque de Recomendación Dinámica -->
+      <article class="panel-card recommendation-card">
+        <div class="panel-header">
+          <div>
+            <span class="pill-tag">Dictamen de Consultora · Dinámico</span>
+            <h3>Conclusión y Recomendación Técnico-Financiera</h3>
+          </div>
+        </div>
+        <div id="recommendationContent" class="rec-body"></div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Simulador Financiero · Coloquio Integrador de Matemática Financiera · IES Santa María</span>
+      <span class="mono">Cálculos en tiempo real · Formato es-AR</span>
+    </div>
+  </footer>
+
+  <!-- Scripts locales (funcionan 100% offline) -->
+  <script src="vendor/chart.umd.min.js"></script>
+  <script src="vendor/xlsx.full.min.js"></script>
+  <script src="js/calculations.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/exportExcel.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
